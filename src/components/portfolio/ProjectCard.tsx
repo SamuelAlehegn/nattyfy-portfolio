@@ -18,7 +18,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
     <Link
       to={project.href}
       aria-label={`View project: ${project.title}`}
-      className="group relative block aspect-video overflow-hidden bg-surface transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-card-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus motion-safe:hover:-translate-y-1"
+      className="group relative block aspect-video overflow-hidden bg-surface transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-card-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
     >
       {!loaded && !failed ? (
         <span aria-hidden="true" className="skeleton-shimmer absolute inset-0" />
