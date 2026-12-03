@@ -97,40 +97,44 @@ describe('WorksPage', () => {
     ).toBeInTheDocument();
     expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
 
-    expect(document.querySelectorAll('article')).toHaveLength(9);
-    expect(screen.getAllByRole('article')).toHaveLength(3);
+    expect(document.querySelectorAll('article')).toHaveLength(15);
+    expect(screen.getAllByRole('article')).toHaveLength(15);
 
-    expect(screen.getByRole('img', { name: /Ovid Real Estate post/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: /Ovid Real Estate post with high-rise buildings/i }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /Miawa Spring Water post/i })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /HayaSebat post/i })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /HayaSebat post reading/i })).toBeInTheDocument();
 
-    expect(screen.getAllByText('FOLLOW')).toHaveLength(9);
-    expect(screen.getAllByText('1992 likes')).toHaveLength(9);
-    expect(screen.getAllByText('#NICE #cats #fine #lovely #family')).toHaveLength(9);
+    expect(screen.getAllByText('FOLLOW')).toHaveLength(15);
+    expect(screen.getAllByText('1992 likes')).toHaveLength(15);
+    expect(screen.getAllByText('#NICE #cats #fine #lovely #family')).toHaveLength(15);
   });
 
   it('shows a fallback when social post artwork fails to load', () => {
     renderWorks('/works?view=social');
 
-    fireEvent.error(screen.getByRole('img', { name: /Ovid Real Estate post/i }));
+    fireEvent.error(
+      screen.getByRole('img', { name: /Ovid Real Estate post with high-rise buildings/i }),
+    );
 
     expect(screen.getByText('Post artwork unavailable')).toBeInTheDocument();
   });
 
-  it('prioritizes first-row artwork and hides repeated collage cards', () => {
+  it('prioritizes first-row artwork', () => {
     renderWorks('/works?view=social');
 
-    expect(document.querySelectorAll('article[aria-hidden="true"]')).toHaveLength(6);
+    expect(document.querySelectorAll('article[aria-hidden="true"]')).toHaveLength(0);
 
-    const firstRowImages = screen.getAllByRole('img');
-    expect(firstRowImages).toHaveLength(3);
+    const images = screen.getAllByRole('img');
+    expect(images).toHaveLength(15);
 
-    firstRowImages.forEach((image) => {
+    images.slice(0, 3).forEach((image) => {
       expect(image).toHaveAttribute('loading', 'eager');
       expect(image).toHaveAttribute('fetchpriority', 'high');
     });
 
-    expect(document.querySelectorAll('img[loading="lazy"]')).toHaveLength(6);
+    expect(document.querySelectorAll('img[loading="lazy"]')).toHaveLength(12);
   });
 
   it('navigates from a brand card to its project page', () => {

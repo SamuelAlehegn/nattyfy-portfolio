@@ -4,12 +4,7 @@ import type { SocialPost } from '@/types/content';
 
 interface InstagramCardProps {
   post: SocialPost;
-  /**
-   * Repeated collage cards are purely visual. They stay in the DOM for the
-   * layout but are hidden from assistive technology.
-   */
-  decorative?: boolean;
-  /** First-row artwork loads eagerly so the collage never pops in. */
+  /** First-row artwork loads eagerly so the grid never pops in. */
   priority?: boolean;
 }
 
@@ -87,16 +82,15 @@ function MoreIcon({ className }: { className?: string }) {
 /**
  * Instagram-style chrome around a square social post artwork. The fake
  * controls are decorative spans (not buttons) so they never become dead-end
- * tab stops, and repeated collage copies are hidden from screen readers.
+ * tab stops.
  */
-export function InstagramCard({ post, decorative = false, priority = false }: InstagramCardProps) {
+export function InstagramCard({ post, priority = false }: InstagramCardProps) {
   const { imageRef, loaded, failed, onLoad, onError } = useImageStatus(post.image.src);
   const [firstHashtag, ...remainingHashtags] = post.hashtags;
 
   return (
     <article
-      aria-hidden={decorative || undefined}
-      aria-label={decorative ? undefined : `${post.title} Instagram post design`}
+      aria-label={`${post.title} Instagram post design`}
       className="instagram-card w-full overflow-hidden rounded-md bg-[#f5f5f5] text-[#262626]"
     >
       <header aria-hidden="true" className="flex items-center gap-3 px-4 py-4 lg:gap-4 lg:px-5">
@@ -130,7 +124,7 @@ export function InstagramCard({ post, decorative = false, priority = false }: In
             sizes="(min-width: 768px) 400px, 82vw"
             width={post.image.width}
             height={post.image.height}
-            alt={decorative ? '' : post.alt}
+            alt={post.alt}
             loading={priority ? 'eager' : 'lazy'}
             decoding="async"
             fetchPriority={priority ? 'high' : 'low'}
