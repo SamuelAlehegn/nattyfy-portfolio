@@ -31,15 +31,14 @@ describe('WorksPage', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: 'Social Media Posts' }),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(8);
-    expect(screen.getByRole('link', { name: 'View project: Golden Hour' })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(9);
+    expect(screen.getByRole('link', { name: 'View project: Ande Momma' })).toHaveAttribute(
       'href',
-      '/works/golden-hour',
+      '/works/ande-momma',
     );
-    expect(screen.getByRole('link', { name: 'View project: Project Name' })).toHaveAttribute(
-      'href',
-      '/works/project-name',
-    );
+    expect(
+      screen.getByRole('link', { name: 'View project: DTP Shipping Solutions' }),
+    ).toHaveAttribute('href', '/works/dtp-shipping-solutions');
     expect(document.title).toBe('My Works — Natnael Fikreyesus');
   });
 
@@ -58,7 +57,7 @@ describe('WorksPage', () => {
 
     expect(screen.getByRole('heading', { level: 2, name: 'Brands' })).toBeInTheDocument();
     expect(screen.queryByRole('img', { name: /sweden/i })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(8);
+    expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(9);
   });
 
   it('moves the tab selection with the arrow keys', () => {
@@ -140,12 +139,11 @@ describe('WorksPage', () => {
   it('navigates from a brand card to its project page', () => {
     renderWorks();
 
-    fireEvent.click(screen.getByRole('link', { name: 'View project: Golden Hour' }));
+    fireEvent.click(screen.getByRole('link', { name: 'View project: Ande Momma' }));
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Golden Hour' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Next project: Project Name' })).toHaveAttribute(
-      'href',
-      '/works/project-name',
-    );
+    expect(screen.getByRole('heading', { level: 1, name: 'Ande Momma' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Next project: DTP Shipping Solutions' }),
+    ).toHaveAttribute('href', '/works/dtp-shipping-solutions');
   });
 });

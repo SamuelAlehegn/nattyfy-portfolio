@@ -16,34 +16,32 @@ function renderDetail(slug: string) {
 }
 
 describe('ProjectDetailPage', () => {
-  it('renders the title, description, gallery, and next project', () => {
-    renderDetail('golden-hour');
+  it('renders the title, default copy, gallery, and next project', () => {
+    renderDetail('ande-momma');
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Golden Hour' })).toBeInTheDocument();
-    expect(screen.getByText(/boutique photography studio/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Ande Momma' })).toBeInTheDocument();
     expect(
-      screen.getByText(/stationery, packaging, and a flexible social toolkit/i),
+      screen.getByText(/full case study for this project is coming soon/i),
     ).toBeInTheDocument();
 
     const zoomButtons = screen.getAllByRole('button', {
-      name: /view golden hour image \d larger/i,
+      name: /view ande momma image \d larger/i,
     });
-    expect(zoomButtons).toHaveLength(2);
-    expect(screen.getAllByRole('img', { name: /golden hour brand mockup \d/i })).toHaveLength(2);
+    expect(zoomButtons).toHaveLength(8);
+    expect(screen.getAllByRole('img', { name: /ande momma brand mockup \d/i })).toHaveLength(8);
 
-    expect(screen.getByRole('link', { name: 'Next project: Project Name' })).toHaveAttribute(
-      'href',
-      '/works/project-name',
-    );
-    expect(document.title).toBe('Golden Hour — Natnael Fikreyesus');
+    expect(
+      screen.getByRole('link', { name: 'Next project: DTP Shipping Solutions' }),
+    ).toHaveAttribute('href', '/works/dtp-shipping-solutions');
+    expect(document.title).toBe('Ande Momma — Natnael Fikreyesus');
   });
 
   it('cycles the next-project link from the last project back to the first', () => {
-    renderDetail('hen');
+    renderDetail('nisir-motivation');
 
-    expect(screen.getByRole('link', { name: 'Next project: Golden Hour' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Next project: Ande Momma' })).toHaveAttribute(
       'href',
-      '/works/golden-hour',
+      '/works/ande-momma',
     );
   });
 
@@ -55,10 +53,10 @@ describe('ProjectDetailPage', () => {
   });
 
   it('opens the lightbox, navigates with the keyboard, and restores focus on close', () => {
-    renderDetail('golden-hour');
+    renderDetail('ande-momma');
 
     const firstZoomButton = screen.getAllByRole('button', {
-      name: /view golden hour image \d larger/i,
+      name: /view ande momma image \d larger/i,
     })[0];
 
     if (!firstZoomButton) {
@@ -68,14 +66,14 @@ describe('ProjectDetailPage', () => {
     firstZoomButton.focus();
     fireEvent.click(firstZoomButton);
 
-    const dialog = screen.getByRole('dialog', { name: 'Golden Hour image viewer' });
+    const dialog = screen.getByRole('dialog', { name: 'Ande Momma image viewer' });
     expect(dialog).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Close image viewer' })).toHaveFocus();
-    expect(screen.getByText('1 / 2')).toBeInTheDocument();
+    expect(screen.getByText('1 / 8')).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: 'ArrowRight' });
 
-    expect(screen.getByText('2 / 2')).toBeInTheDocument();
+    expect(screen.getByText('2 / 8')).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: 'Escape' });
 
@@ -84,9 +82,9 @@ describe('ProjectDetailPage', () => {
   });
 
   it('shows a fallback when a gallery image fails to load', () => {
-    renderDetail('golden-hour');
+    renderDetail('ande-momma');
 
-    const firstImage = screen.getAllByRole('img', { name: /golden hour brand mockup 1/i })[0];
+    const firstImage = screen.getAllByRole('img', { name: /ande momma brand mockup 1/i })[0];
 
     if (!firstImage) {
       throw new Error('Expected a gallery image');
