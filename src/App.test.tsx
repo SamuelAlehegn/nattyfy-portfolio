@@ -32,6 +32,13 @@ describe('App', () => {
       'href',
       '/works',
     );
+    expect(screen.getByRole('link', { name: 'View project: AndE Mamma' })).toHaveAttribute(
+      'href',
+      '/works/ande-momma',
+    );
+    expect(
+      screen.getByRole('link', { name: 'View project: Esdros Education & Trading' }),
+    ).toHaveAttribute('href', '/works/esdros-schools');
     expect(screen.getByRole('link', { name: /natnael.designs@gmail.com/i })).toHaveAttribute(
       'href',
       'mailto:natnael.designs@gmail.com',
