@@ -142,7 +142,7 @@ const GalleryFrame = memo(function GalleryFrame({
             ref={imageRef}
             src={image.src}
             srcSet={image.srcSet}
-            sizes="(min-width: 1616px) 1536px, (min-width: 768px) calc(100vw - 2.5rem), calc(100vw - 3rem)"
+            sizes="(min-width: 1858px) 1536px, (min-width: 768px) 84vw, calc(100vw - 3rem)"
             width={image.width}
             height={image.height}
             alt={`${title} brand mockup ${index + 1}`}
@@ -152,7 +152,7 @@ const GalleryFrame = memo(function GalleryFrame({
             onLoad={onLoad}
             onError={onError}
             className={cn(
-              'h-full w-full object-cover transition-[opacity,transform] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.01]',
+              'h-full w-full object-contain transition-opacity duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]',
               loaded ? 'opacity-100' : 'opacity-0',
             )}
           />

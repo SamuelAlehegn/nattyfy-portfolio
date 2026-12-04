@@ -36,7 +36,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           ref={imageRef}
           src={project.image.src}
           srcSet={project.image.srcSet}
-          sizes="(min-width: 1536px) 758px, (min-width: 768px) calc(50vw - 2.5rem), calc(100vw - 3rem)"
+          sizes="(min-width: 1829px) 758px, (min-width: 768px) calc(42vw - 0.625rem), calc(100vw - 3rem)"
           width={project.image.width}
           height={project.image.height}
           alt=""
@@ -46,7 +46,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           onLoad={onLoad}
           onError={onError}
           className={cn(
-            'h-full w-full object-cover transition-[opacity,scale,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:blur-md group-focus-visible:blur-md motion-safe:group-hover:scale-[1.045] motion-safe:group-focus-visible:scale-[1.045]',
+            'h-full w-full object-contain transition-[opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:blur-md group-focus-visible:blur-md',
             loaded ? 'opacity-100' : 'opacity-0',
           )}
         />
