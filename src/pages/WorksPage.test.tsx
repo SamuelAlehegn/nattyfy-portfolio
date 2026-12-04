@@ -32,7 +32,7 @@ describe('WorksPage', () => {
       screen.getByRole('heading', { level: 2, name: 'Social Media Posts' }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(9);
-    expect(screen.getByRole('link', { name: 'View project: Ande Momma' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'View project: AndE Mamma' })).toHaveAttribute(
       'href',
       '/works/ande-momma',
     );
@@ -139,11 +139,11 @@ describe('WorksPage', () => {
   it('navigates from a brand card to its project page', () => {
     renderWorks();
 
-    fireEvent.click(screen.getByRole('link', { name: 'View project: Ande Momma' }));
+    fireEvent.click(screen.getByRole('link', { name: 'View project: AndE Mamma' }));
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Ande Momma' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'AndE Mamma' })).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: 'Next project: DTP Shipping Solutions' }),
-    ).toHaveAttribute('href', '/works/dtp-shipping-solutions');
+      screen.getByRole('link', { name: 'Next project: Esdros Education & Trading' }),
+    ).toHaveAttribute('href', '/works/esdros-schools');
   });
 });
