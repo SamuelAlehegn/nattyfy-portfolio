@@ -155,12 +155,7 @@ export const worksProjects: Project[] = [
 ];
 
 /**
- * Homepage portfolio highlight. Cards link to the Works index rather than a
- * case study, matching the home-page design; the first six projects are shown.
+ * Homepage portfolio highlight. Cards link to their own case study; the first
+ * six projects are shown, and the "More" button links to the Works index.
  */
-export const homeProjects: Project[] = worksProjects.slice(0, 6).map(({ id, title, image }) => ({
-  id,
-  title,
-  href: '/works',
-  image,
-}));
+export const homeProjects: Project[] = worksProjects.slice(0, 6);
