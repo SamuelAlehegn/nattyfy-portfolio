@@ -131,7 +131,7 @@ export function InstagramCard({ post, priority = false }: InstagramCardProps) {
             onLoad={onLoad}
             onError={onError}
             className={cn(
-              'h-full w-full object-cover transition-opacity duration-350',
+              'h-full w-full object-contain transition-opacity duration-350',
               loaded ? 'opacity-100' : 'opacity-0',
             )}
           />
