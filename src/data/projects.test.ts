@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { worksProjects } from './projects';
 
 const expectedTitles = [
-  'Ande Momma',
-  'DTP Shipping Solutions',
-  'ESX Ethiopian Securities Exchange',
-  'Esdros Education & Training',
-  'Fetan Ticket',
+  'AndE Mamma',
+  'Esdros Education & Trading',
   'Haya Zetegn Business Group',
-  "When's Iftar",
   'Minnovation',
+  'Ethiopian Securities Exchange',
+  'Fetan Ticket',
+  "When's Iftar",
   'Nisir Motivation',
+  'DTP Shipping Solutions',
 ];
 
 describe('worksProjects', () => {
@@ -51,18 +51,30 @@ describe('worksProjects', () => {
   it('uses the selected cover artwork for each card', () => {
     const covers = [
       'ande-momma/01.webp',
-      'dtp-shipping-solutions/07.webp',
-      'esx/10.webp',
-      'esdros-schools/21.webp',
-      'fetan-ticket/01.webp',
-      'haya-zetegn/09.webp',
+      'esdros-schools/19.webp',
+      'haya-zetegn/16.webp',
+      'minnovation/09.webp',
+      'esx/09.webp',
+      'fetan-ticket/09.webp',
       'whens-iftar/01.webp',
-      'minnovation/10.webp',
       'nisir-motivation/01.webp',
+      'dtp-shipping-solutions/07.webp',
     ];
 
     expect(worksProjects.map((project) => project.image.src)).toEqual(
       covers.map((cover) => expect.stringContaining(cover)),
     );
+  });
+
+  it('keeps case-study galleries in file-name order', () => {
+    for (const project of worksProjects) {
+      const expectedGallery = Array.from({ length: project.gallery?.length ?? 0 }, (_, index) =>
+        expect.stringContaining(
+          `/portfolio/${project.id}/${String(index + 1).padStart(2, '0')}.webp`,
+        ),
+      );
+
+      expect(project.gallery?.map((image) => image.src)).toEqual(expectedGallery);
+    }
   });
 });

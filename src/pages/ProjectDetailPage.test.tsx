@@ -19,7 +19,7 @@ describe('ProjectDetailPage', () => {
   it('renders the title, case-study copy, gallery, and next project', () => {
     renderDetail('ande-momma');
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Ande Momma' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'AndE Mamma' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 2, name: 'Brand Collateral & Promotional Materials' }),
     ).toBeInTheDocument();
@@ -35,21 +35,21 @@ describe('ProjectDetailPage', () => {
     ).not.toBeInTheDocument();
 
     const zoomButtons = screen.getAllByRole('button', {
-      name: /view ande momma image \d larger/i,
+      name: /view ande mamma image \d larger/i,
     });
     expect(zoomButtons).toHaveLength(8);
-    expect(screen.getAllByRole('img', { name: /ande momma brand mockup \d/i })).toHaveLength(8);
+    expect(screen.getAllByRole('img', { name: /ande mamma brand mockup \d/i })).toHaveLength(8);
 
     expect(
-      screen.getByRole('link', { name: 'Next project: DTP Shipping Solutions' }),
-    ).toHaveAttribute('href', '/works/dtp-shipping-solutions');
-    expect(document.title).toBe('Ande Momma — Natnael Fikreyesus');
+      screen.getByRole('link', { name: 'Next project: Esdros Education & Trading' }),
+    ).toHaveAttribute('href', '/works/esdros-schools');
+    expect(document.title).toBe('AndE Mamma — Natnael Fikreyesus');
   });
 
   it('cycles the next-project link from the last project back to the first', () => {
-    renderDetail('nisir-motivation');
+    renderDetail('dtp-shipping-solutions');
 
-    expect(screen.getByRole('link', { name: 'Next project: Ande Momma' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Next project: AndE Mamma' })).toHaveAttribute(
       'href',
       '/works/ande-momma',
     );
@@ -66,7 +66,7 @@ describe('ProjectDetailPage', () => {
     renderDetail('ande-momma');
 
     const firstZoomButton = screen.getAllByRole('button', {
-      name: /view ande momma image \d larger/i,
+      name: /view ande mamma image \d larger/i,
     })[0];
 
     if (!firstZoomButton) {
@@ -76,7 +76,7 @@ describe('ProjectDetailPage', () => {
     firstZoomButton.focus();
     fireEvent.click(firstZoomButton);
 
-    const dialog = screen.getByRole('dialog', { name: 'Ande Momma image viewer' });
+    const dialog = screen.getByRole('dialog', { name: 'AndE Mamma image viewer' });
     expect(dialog).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Close image viewer' })).toHaveFocus();
     expect(screen.getByText('1 / 8')).toBeInTheDocument();
@@ -94,7 +94,7 @@ describe('ProjectDetailPage', () => {
   it('shows a fallback when a gallery image fails to load', () => {
     renderDetail('ande-momma');
 
-    const firstImage = screen.getAllByRole('img', { name: /ande momma brand mockup 1/i })[0];
+    const firstImage = screen.getAllByRole('img', { name: /ande mamma brand mockup 1/i })[0];
 
     if (!firstImage) {
       throw new Error('Expected a gallery image');
