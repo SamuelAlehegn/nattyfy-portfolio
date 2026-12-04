@@ -49,25 +49,28 @@ describe('ProjectDetailPage', () => {
   it('cycles the next-project link from the last project back to the first', () => {
     renderDetail('dtp-shipping-solutions');
 
-    expect(screen.getByRole('link', { name: 'Next project: Sweden Embassy' })).toHaveAttribute(
-      'href',
-      '/works/sweden-embassy',
-    );
+    expect(
+      screen.getByRole('link', { name: 'Next project: Sweden–Ethiopia: 80 Years' }),
+    ).toHaveAttribute('href', '/works/sweden-embassy');
   });
 
-  it('renders the new Sweden Embassy case study', () => {
+  it('renders the new Sweden–Ethiopia case study', () => {
     renderDetail('sweden-embassy');
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Sweden Embassy' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Sweden–Ethiopia: 80 Years' }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: 'Commemorative Brand Identity & Campaign',
+        name: 'Celebrating 80 Years of Diplomatic Relations',
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/80 years of diplomatic relations/i)).toBeInTheDocument();
+    expect(screen.getByText(/over 1,000 submissions/i)).toBeInTheDocument();
     expect(
-      screen.getAllByRole('button', { name: /view sweden embassy image \d+ larger/i }),
+      screen.getAllByRole('button', {
+        name: /view sweden–ethiopia: 80 years image \d+ larger/i,
+      }),
     ).toHaveLength(12);
     expect(screen.getByRole('link', { name: 'Next project: Habesha Equb' })).toHaveAttribute(
       'href',

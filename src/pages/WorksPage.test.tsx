@@ -32,10 +32,9 @@ describe('WorksPage', () => {
       screen.getByRole('heading', { level: 2, name: 'Social Media Posts' }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(11);
-    expect(screen.getByRole('link', { name: 'View project: Sweden Embassy' })).toHaveAttribute(
-      'href',
-      '/works/sweden-embassy',
-    );
+    expect(
+      screen.getByRole('link', { name: 'View project: Sweden–Ethiopia: 80 Years' }),
+    ).toHaveAttribute('href', '/works/sweden-embassy');
     expect(screen.getByRole('link', { name: 'View project: Habesha Equb' })).toHaveAttribute(
       'href',
       '/works/habesha-equb',

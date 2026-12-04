@@ -47,26 +47,26 @@ const nisirMotivation = projectImages('nisir-motivation', 8);
 export const worksProjects: Project[] = [
   {
     id: 'sweden-embassy',
-    title: 'Sweden Embassy',
+    title: 'Sweden–Ethiopia: 80 Years',
     href: '/works/sweden-embassy',
-    category: 'Commemorative Brand Identity & Campaign',
+    category: 'Celebrating 80 Years of Diplomatic Relations',
     credit: 'Natnael Fikreyesus',
     ...swedenEmbassy,
     description: [
-      'A commemorative identity created for the Swedish Embassy in Addis Ababa to mark 80 years of diplomatic relations between Sweden and Ethiopia. The mark intertwines the two national flags into the number 80, creating a symbol of enduring friendship and partnership.',
-      'Selected as the first-prize winning entry in the Ethiopia–Sweden 80th Anniversary logo competition, the identity was extended into brand guidelines, business cards, certificates, tote bags, signage, apparel, and other commemorative applications.',
+      'A visual identity project celebrating 80 years of diplomatic relations between Ethiopia and Sweden, initiated through a design competition organized by the Embassy of Sweden in Ethiopia.',
+      "Selected as the winning entry from over 1,000 submissions, I developed the celebration's visual identity, including the logo, color palette, and promotional materials. My work also included designing flyers and other communication materials to support the anniversary celebrations.",
     ],
   },
   {
     id: 'habesha-equb',
     title: 'Habesha Equb',
     href: '/works/habesha-equb',
-    category: 'Brand Identity & Digital Applications',
+    category: 'Brand Identity Development & Guidelines',
     credit: 'Natnael Fikreyesus',
     ...habeshaEqub,
     description: [
-      'Habesha Equb is a digital platform that brings the traditional Ethiopian equb savings practice into a modern, connected experience. The identity draws on the community and trust at the heart of equb while presenting the service with a clear, contemporary voice.',
-      'The project includes logo design, brand guidelines, brochures, ID cards, and digital applications that carry the identity across print and screen.',
+      "Habesha Equb brings Ethiopia's longstanding tradition of community-based saving into the digital age. Rooted in values of trust, unity, and collective progress, the brand combines cultural heritage with modern technology to create a more organized, transparent, and accessible Equb experience.",
+      "I developed the complete brand identity and guidelines, covering the brand positioning, logo system and usage, color palette and hierarchy, typography, and supporting visual patterns. The guidelines also established consistent applications across corporate stationery, including business cards, letterheads, envelopes, stamps, and ID cards, as well as promotional materials, special prints, and the website's visual direction.",
     ],
   },
   {

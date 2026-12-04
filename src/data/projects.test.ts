@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { worksProjects } from './projects';
 
 const expectedTitles = [
-  'Sweden Embassy',
+  'Sweden–Ethiopia: 80 Years',
   'Habesha Equb',
   'AndE Mamma',
   'Esdros Education & Trading',
