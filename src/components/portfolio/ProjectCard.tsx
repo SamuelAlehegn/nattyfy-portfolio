@@ -46,7 +46,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           onLoad={onLoad}
           onError={onError}
           className={cn(
-            'h-full w-full object-contain transition-[opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:blur-md group-focus-visible:blur-md',
+            'h-full w-full object-cover transition-[opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:blur-md group-focus-visible:blur-md',
             loaded ? 'opacity-100' : 'opacity-0',
           )}
         />
