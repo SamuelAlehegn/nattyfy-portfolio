@@ -28,6 +28,8 @@ function projectImages(project: string, count: number, coverIndex = 0): ProjectI
   };
 }
 
+const swedenEmbassy = projectImages('sweden-embassy', 12, 1);
+const habeshaEqub = projectImages('habesha-equb', 6, 3);
 const andeMomma = projectImages('ande-momma', 8);
 const dtpShipping = projectImages('dtp-shipping-solutions', 9, 6);
 const esx = projectImages('esx', 10, 8);
@@ -43,6 +45,30 @@ const nisirMotivation = projectImages('nisir-motivation', 8);
  * `resources/contents.md` and is rendered on each project's details page.
  */
 export const worksProjects: Project[] = [
+  {
+    id: 'sweden-embassy',
+    title: 'Sweden Embassy',
+    href: '/works/sweden-embassy',
+    category: 'Commemorative Brand Identity & Campaign',
+    credit: 'Natnael Fikreyesus',
+    ...swedenEmbassy,
+    description: [
+      'A commemorative identity created for the Swedish Embassy in Addis Ababa to mark 80 years of diplomatic relations between Sweden and Ethiopia. The mark intertwines the two national flags into the number 80, creating a symbol of enduring friendship and partnership.',
+      'Selected as the first-prize winning entry in the Ethiopia–Sweden 80th Anniversary logo competition, the identity was extended into brand guidelines, business cards, certificates, tote bags, signage, apparel, and other commemorative applications.',
+    ],
+  },
+  {
+    id: 'habesha-equb',
+    title: 'Habesha Equb',
+    href: '/works/habesha-equb',
+    category: 'Brand Identity & Digital Applications',
+    credit: 'Natnael Fikreyesus',
+    ...habeshaEqub,
+    description: [
+      'Habesha Equb is a digital platform that brings the traditional Ethiopian equb savings practice into a modern, connected experience. The identity draws on the community and trust at the heart of equb while presenting the service with a clear, contemporary voice.',
+      'The project includes logo design, brand guidelines, brochures, ID cards, and digital applications that carry the identity across print and screen.',
+    ],
+  },
   {
     id: 'ande-momma',
     title: 'AndE Mamma',

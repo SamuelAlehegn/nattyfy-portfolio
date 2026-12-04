@@ -49,9 +49,29 @@ describe('ProjectDetailPage', () => {
   it('cycles the next-project link from the last project back to the first', () => {
     renderDetail('dtp-shipping-solutions');
 
-    expect(screen.getByRole('link', { name: 'Next project: AndE Mamma' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Next project: Sweden Embassy' })).toHaveAttribute(
       'href',
-      '/works/ande-momma',
+      '/works/sweden-embassy',
+    );
+  });
+
+  it('renders the new Sweden Embassy case study', () => {
+    renderDetail('sweden-embassy');
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Sweden Embassy' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'Commemorative Brand Identity & Campaign',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/80 years of diplomatic relations/i)).toBeInTheDocument();
+    expect(
+      screen.getAllByRole('button', { name: /view sweden embassy image \d+ larger/i }),
+    ).toHaveLength(12);
+    expect(screen.getByRole('link', { name: 'Next project: Habesha Equb' })).toHaveAttribute(
+      'href',
+      '/works/habesha-equb',
     );
   });
 

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { worksProjects } from './projects';
 
 const expectedTitles = [
+  'Sweden Embassy',
+  'Habesha Equb',
   'AndE Mamma',
   'Esdros Education & Trading',
   'Haya Zetegn Business Group',
@@ -14,7 +16,7 @@ const expectedTitles = [
 ];
 
 describe('worksProjects', () => {
-  it('ships the nine portfolio projects in order', () => {
+  it('ships the eleven portfolio projects in order', () => {
     expect(worksProjects.map((project) => project.title)).toEqual(expectedTitles);
   });
 
@@ -50,6 +52,8 @@ describe('worksProjects', () => {
 
   it('uses the selected cover artwork for each card', () => {
     const covers = [
+      'sweden-embassy/02.webp',
+      'habesha-equb/04.webp',
       'ande-momma/01.webp',
       'esdros-schools/19.webp',
       'haya-zetegn/16.webp',
