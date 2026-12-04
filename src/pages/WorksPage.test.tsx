@@ -31,7 +31,14 @@ describe('WorksPage', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: 'Social Media Posts' }),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(9);
+    expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(11);
+    expect(
+      screen.getByRole('link', { name: 'View project: Sweden–Ethiopia: 80 Years' }),
+    ).toHaveAttribute('href', '/works/sweden-embassy');
+    expect(screen.getByRole('link', { name: 'View project: Habesha Equb' })).toHaveAttribute(
+      'href',
+      '/works/habesha-equb',
+    );
     expect(screen.getByRole('link', { name: 'View project: AndE Mamma' })).toHaveAttribute(
       'href',
       '/works/ande-momma',
@@ -51,13 +58,13 @@ describe('WorksPage', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Logos' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 2, name: 'Brands' })).not.toBeInTheDocument();
     expect(screen.getByRole('img', { name: /sweden/i })).toBeInTheDocument();
-    expect(screen.getAllByRole('img')).toHaveLength(18);
+    expect(screen.getAllByRole('img')).toHaveLength(27);
 
     fireEvent.click(screen.getByRole('tab', { name: 'Brands' }));
 
     expect(screen.getByRole('heading', { level: 2, name: 'Brands' })).toBeInTheDocument();
     expect(screen.queryByRole('img', { name: /sweden/i })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(9);
+    expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(11);
   });
 
   it('moves the tab selection with the arrow keys', () => {

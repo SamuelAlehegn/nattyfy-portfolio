@@ -28,6 +28,8 @@ function projectImages(project: string, count: number, coverIndex = 0): ProjectI
   };
 }
 
+const swedenEmbassy = projectImages('sweden-embassy', 12, 1);
+const habeshaEqub = projectImages('habesha-equb', 6, 3);
 const andeMomma = projectImages('ande-momma', 8);
 const dtpShipping = projectImages('dtp-shipping-solutions', 9, 6);
 const esx = projectImages('esx', 10, 8);
@@ -43,6 +45,30 @@ const nisirMotivation = projectImages('nisir-motivation', 8);
  * `resources/contents.md` and is rendered on each project's details page.
  */
 export const worksProjects: Project[] = [
+  {
+    id: 'sweden-embassy',
+    title: 'Sweden–Ethiopia: 80 Years',
+    href: '/works/sweden-embassy',
+    category: 'Celebrating 80 Years of Diplomatic Relations',
+    credit: 'Natnael Fikreyesus',
+    ...swedenEmbassy,
+    description: [
+      'A visual identity project celebrating 80 years of diplomatic relations between Ethiopia and Sweden, initiated through a design competition organized by the Embassy of Sweden in Ethiopia.',
+      "Selected as the winning entry from over 1,000 submissions, I developed the celebration's visual identity, including the logo, color palette, and promotional materials. My work also included designing flyers and other communication materials to support the anniversary celebrations.",
+    ],
+  },
+  {
+    id: 'habesha-equb',
+    title: 'Habesha Equb',
+    href: '/works/habesha-equb',
+    category: 'Brand Identity Development & Guidelines',
+    credit: 'Natnael Fikreyesus',
+    ...habeshaEqub,
+    description: [
+      "Habesha Equb brings Ethiopia's longstanding tradition of community-based saving into the digital age. Rooted in values of trust, unity, and collective progress, the brand combines cultural heritage with modern technology to create a more organized, transparent, and accessible Equb experience.",
+      "I developed the complete brand identity and guidelines, covering the brand positioning, logo system and usage, color palette and hierarchy, typography, and supporting visual patterns. The guidelines also established consistent applications across corporate stationery, including business cards, letterheads, envelopes, stamps, and ID cards, as well as promotional materials, special prints, and the website's visual direction.",
+    ],
+  },
   {
     id: 'ande-momma',
     title: 'AndE Mamma',
