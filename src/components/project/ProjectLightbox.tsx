@@ -14,7 +14,7 @@ interface ProjectLightboxProps {
 }
 
 const controlClasses =
-  'flex size-11 items-center justify-center rounded-full bg-[rgb(7_21_31_/_0.82)] text-white shadow-card transition-colors duration-150 hover:bg-highlight hover:text-on-highlight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+  'flex size-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-colors duration-150 hover:border-highlight hover:bg-highlight hover:text-on-highlight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
 /**
  * Modal image viewer. Focus moves to the close button, Tab stays inside the
@@ -122,7 +122,12 @@ export function ProjectLightbox({
 
   return createPortal(
     <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[rgb(7_21_31_/_0.95)] p-4 md:p-10"
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} image viewer`}
+      aria-describedby="project-lightbox-instructions"
+      className="fixed inset-0 z-[100] flex flex-col bg-[rgb(7_21_31_/_0.95)]"
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: reduceMotion ? 0 : 0.2 }}
@@ -132,40 +137,20 @@ export function ProjectLightbox({
         }
       }}
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={`${title} image viewer`}
-        aria-describedby="project-lightbox-instructions"
-        className="relative inline-flex max-h-[90vh] max-w-[90vw] items-center justify-center"
-      >
-        <p id="project-lightbox-instructions" className="sr-only">
-          Use the left and right arrow keys to move between images. Press Escape to close.
-        </p>
+      <p id="project-lightbox-instructions" className="sr-only">
+        Use the left and right arrow keys to move between images. Press Escape to close.
+      </p>
 
-        <motion.img
-          key={`${image.src}-${index}`}
-          src={image.src}
-          width={image.width}
-          height={image.height}
-          alt={`${title} — image ${index + 1} of ${images.length}`}
-          decoding="async"
-          className="max-h-[90vh] max-w-[90vw] rounded-md object-contain shadow-card-hover"
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{
-            duration: reduceMotion ? 0 : 0.25,
-            ease: EASE_OUT,
-          }}
-        />
+      {/* Chrome stays outside the image so no control ever covers the slide. */}
+      <header className="flex shrink-0 items-center justify-between gap-4 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2 md:px-8 md:pt-5">
+        <p className="min-w-0 truncate text-small font-medium text-white/70">{title}</p>
 
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
           aria-label="Close image viewer"
-          className={`absolute top-2 right-2 z-10 ${controlClasses}`}
+          className={controlClasses}
         >
           <svg
             viewBox="0 0 24 24"
@@ -180,36 +165,64 @@ export function ProjectLightbox({
             <path d="m6 6 12 12M18 6 6 18" />
           </svg>
         </button>
+      </header>
 
+      <div
+        className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-3 py-1 md:px-10 md:py-4"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            onClose();
+          }
+        }}
+      >
+        <motion.img
+          key={`${image.src}-${index}`}
+          src={image.src}
+          width={image.width}
+          height={image.height}
+          alt={`${title} — image ${index + 1} of ${images.length}`}
+          decoding="async"
+          className="max-h-full max-w-full rounded-md object-contain shadow-card-hover"
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.25,
+            ease: EASE_OUT,
+          }}
+        />
+      </div>
+
+      <footer className="flex shrink-0 items-center justify-center gap-5 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:gap-6 md:pt-3 md:pb-6">
         {images.length > 1 ? (
-          <>
-            <button
-              type="button"
-              onClick={() => onNavigate(-1)}
-              aria-label="Previous image"
-              className={`absolute top-1/2 left-2 z-10 -translate-y-1/2 ${controlClasses}`}
-            >
-              <ArrowRightIcon className="size-6 rotate-180" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate(1)}
-              aria-label="Next image"
-              className={`absolute top-1/2 right-2 z-10 -translate-y-1/2 ${controlClasses}`}
-            >
-              <ArrowRightIcon className="size-6" />
-            </button>
-          </>
+          <button
+            type="button"
+            onClick={() => onNavigate(-1)}
+            aria-label="Previous image"
+            className={controlClasses}
+          >
+            <ArrowRightIcon className="size-6 rotate-180" />
+          </button>
         ) : null}
 
         <p
           aria-live="polite"
           aria-atomic="true"
-          className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-[rgb(7_21_31_/_0.82)] px-3 py-1 text-small font-medium text-white"
+          className="min-w-14 text-center text-small font-medium text-white/80 tabular-nums"
         >
           {index + 1} / {images.length}
         </p>
-      </div>
+
+        {images.length > 1 ? (
+          <button
+            type="button"
+            onClick={() => onNavigate(1)}
+            aria-label="Next image"
+            className={controlClasses}
+          >
+            <ArrowRightIcon className="size-6" />
+          </button>
+        ) : null}
+      </footer>
     </motion.div>,
     document.body,
   );
