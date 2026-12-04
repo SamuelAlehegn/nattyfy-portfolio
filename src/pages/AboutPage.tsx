@@ -4,12 +4,11 @@ import { usePageTitle } from '@/lib/usePageTitle';
 
 const specialties = [
   'Brand strategy',
-  'Visual identity',
-  'Graphic design',
   'Logo design',
+  'Brand Identity Development',
+  'Visual Identity Design',
+  'Graphics Design',
   'Social media design',
-  'Video editing',
-  'Motion graphics',
 ];
 
 const softwareSkills = [
@@ -52,7 +51,7 @@ const experience = [
   },
   {
     title: 'Volunteer Graphics Designer & Video Editor',
-    details: 'Amist Kilo Gbi Gubae · Sep 2020–Jun 2023 · Addis Ababa',
+    details: 'Amist Kilo Campus Ministry · Sep 2020–Jun 2023 · Addis Ababa',
     responsibilities: [
       'Design social media graphics.',
       'Create graphics and edit videos for YouTube.',
@@ -80,17 +79,16 @@ export function AboutPage() {
         </p>
         <h1 className="text-page-title font-display text-heading">Design with meaning.</h1>
         <p className="mt-8 text-body-lg leading-relaxed text-copy md:mt-10">
-          I’m Natnael Fikreyesus, a Senior Brand Strategist and creative designer at HayaSebat
-          Marketing and Branding PLC in Addis Ababa. I shape design objectives and strategies,
-          develop clear briefs, and work with cross-functional teams to bring thoughtful brand
-          identities and visual communication to life.
+          I’m Natnael Fikreyesus, a Senior Brand Strategist and creative designer based in Addis
+          Ababa, Ethiopia. I help businesses define their brand direction and translate their
+          identity into meaningful, consistent visual experiences. My work involves brand research
+          and analysis, developing creative strategies, shaping visual identities, and guiding their
+          implementation across different touchpoints.
         </p>
         <p className="mt-6 text-body leading-relaxed text-muted">
-          My work spans logos, marketing materials, social media, websites, and video. A degree in
-          mechanical engineering gives me a methodical, analytical perspective, while my
-          cinematography training informs how I approach motion and visual storytelling. I enjoy
-          combining research, creativity, and collaboration to make communication memorable and
-          useful.
+          My approach combines research, strategic thinking, and creativity to build brands that
+          communicate clearly and stand out for the right reasons. I enjoy working with people,
+          exploring ideas, and turning insights into thoughtful brand identities.
         </p>
       </header>
 
