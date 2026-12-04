@@ -16,13 +16,23 @@ function renderDetail(slug: string) {
 }
 
 describe('ProjectDetailPage', () => {
-  it('renders the title, default copy, gallery, and next project', () => {
+  it('renders the title, case-study copy, gallery, and next project', () => {
     renderDetail('ande-momma');
 
     expect(screen.getByRole('heading', { level: 1, name: 'Ande Momma' })).toBeInTheDocument();
     expect(
-      screen.getByText(/full case study for this project is coming soon/i),
+      screen.getByRole('heading', { level: 2, name: 'Brand Collateral & Promotional Materials' }),
     ).toBeInTheDocument();
+    expect(screen.getByText(/project by:/i)).toHaveTextContent('Natnael Fikreyesus');
+    expect(
+      screen.getByText(/eco-social business organization dedicated to empowering/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/developing the brand's communication and promotional materials/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/full case study for this project is coming soon/i),
+    ).not.toBeInTheDocument();
 
     const zoomButtons = screen.getAllByRole('button', {
       name: /view ande momma image \d larger/i,

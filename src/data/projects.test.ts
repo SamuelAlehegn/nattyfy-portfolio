@@ -18,6 +18,23 @@ describe('worksProjects', () => {
     expect(worksProjects.map((project) => project.title)).toEqual(expectedTitles);
   });
 
+  it('ships case-study copy for every project', () => {
+    for (const project of worksProjects) {
+      expect(project.description?.length).toBeGreaterThan(0);
+
+      for (const paragraph of project.description ?? []) {
+        expect(paragraph.trim()).not.toBe('');
+      }
+    }
+  });
+
+  it('describes every project’s scope and credit', () => {
+    for (const project of worksProjects) {
+      expect(project.category?.trim()).not.toBe('');
+      expect(project.credit?.trim()).not.toBe('');
+    }
+  });
+
   it('resolves artwork for every project gallery', () => {
     for (const project of worksProjects) {
       expect(project.gallery?.length).toBeGreaterThan(0);
