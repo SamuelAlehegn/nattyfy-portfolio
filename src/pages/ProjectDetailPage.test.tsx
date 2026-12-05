@@ -16,34 +16,65 @@ function renderDetail(slug: string) {
 }
 
 describe('ProjectDetailPage', () => {
-  it('renders the title, description, gallery, and next project', () => {
-    renderDetail('golden-hour');
+  it('renders the title, case-study copy, gallery, and next project', () => {
+    renderDetail('ande-momma');
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Golden Hour' })).toBeInTheDocument();
-    expect(screen.getByText(/boutique photography studio/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'AndE Mamma' })).toBeInTheDocument();
     expect(
-      screen.getByText(/stationery, packaging, and a flexible social toolkit/i),
+      screen.getByRole('heading', { level: 2, name: 'Brand Collateral & Promotional Materials' }),
     ).toBeInTheDocument();
+    expect(screen.getByText(/project by:/i)).toHaveTextContent('Natnael Fikreyesus');
+    expect(
+      screen.getByText(/eco-social business organization dedicated to empowering/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/developing the brand's communication and promotional materials/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/full case study for this project is coming soon/i),
+    ).not.toBeInTheDocument();
 
     const zoomButtons = screen.getAllByRole('button', {
-      name: /view golden hour image \d larger/i,
+      name: /view ande mamma image \d larger/i,
     });
-    expect(zoomButtons).toHaveLength(2);
-    expect(screen.getAllByRole('img', { name: /golden hour brand mockup \d/i })).toHaveLength(2);
+    expect(zoomButtons).toHaveLength(8);
+    expect(screen.getAllByRole('img', { name: /ande mamma brand mockup \d/i })).toHaveLength(8);
 
-    expect(screen.getByRole('link', { name: 'Next project: Project Name' })).toHaveAttribute(
-      'href',
-      '/works/project-name',
-    );
-    expect(document.title).toBe('Golden Hour — Natnael Fikreyesus');
+    expect(
+      screen.getByRole('link', { name: 'Next project: Esdros Education & Trading' }),
+    ).toHaveAttribute('href', '/works/esdros-schools');
+    expect(document.title).toBe('AndE Mamma — Natnael Fikreyesus');
   });
 
   it('cycles the next-project link from the last project back to the first', () => {
-    renderDetail('hen');
+    renderDetail('dtp-shipping-solutions');
 
-    expect(screen.getByRole('link', { name: 'Next project: Golden Hour' })).toHaveAttribute(
+    expect(
+      screen.getByRole('link', { name: 'Next project: Sweden–Ethiopia: 80 Years' }),
+    ).toHaveAttribute('href', '/works/sweden-embassy');
+  });
+
+  it('renders the new Sweden–Ethiopia case study', () => {
+    renderDetail('sweden-embassy');
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Sweden–Ethiopia: 80 Years' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'Celebrating 80 Years of Diplomatic Relations',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/over 1,000 submissions/i)).toBeInTheDocument();
+    expect(
+      screen.getAllByRole('button', {
+        name: /view sweden–ethiopia: 80 years image \d+ larger/i,
+      }),
+    ).toHaveLength(12);
+    expect(screen.getByRole('link', { name: 'Next project: Habesha Equb' })).toHaveAttribute(
       'href',
-      '/works/golden-hour',
+      '/works/habesha-equb',
     );
   });
 
@@ -55,10 +86,10 @@ describe('ProjectDetailPage', () => {
   });
 
   it('opens the lightbox, navigates with the keyboard, and restores focus on close', () => {
-    renderDetail('golden-hour');
+    renderDetail('ande-momma');
 
     const firstZoomButton = screen.getAllByRole('button', {
-      name: /view golden hour image \d larger/i,
+      name: /view ande mamma image \d larger/i,
     })[0];
 
     if (!firstZoomButton) {
@@ -68,14 +99,14 @@ describe('ProjectDetailPage', () => {
     firstZoomButton.focus();
     fireEvent.click(firstZoomButton);
 
-    const dialog = screen.getByRole('dialog', { name: 'Golden Hour image viewer' });
+    const dialog = screen.getByRole('dialog', { name: 'AndE Mamma image viewer' });
     expect(dialog).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Close image viewer' })).toHaveFocus();
-    expect(screen.getByText('1 / 2')).toBeInTheDocument();
+    expect(screen.getByText('1 / 8')).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: 'ArrowRight' });
 
-    expect(screen.getByText('2 / 2')).toBeInTheDocument();
+    expect(screen.getByText('2 / 8')).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: 'Escape' });
 
@@ -84,9 +115,9 @@ describe('ProjectDetailPage', () => {
   });
 
   it('shows a fallback when a gallery image fails to load', () => {
-    renderDetail('golden-hour');
+    renderDetail('ande-momma');
 
-    const firstImage = screen.getAllByRole('img', { name: /golden hour brand mockup 1/i })[0];
+    const firstImage = screen.getAllByRole('img', { name: /ande mamma brand mockup 1/i })[0];
 
     if (!firstImage) {
       throw new Error('Expected a gallery image');

@@ -7,7 +7,7 @@ interface BrandsSectionProps {
   prioritize?: boolean;
 }
 
-/** My Works brand cards: full eight-card grid, no fade or More button. */
+/** My Works brand cards: full brand grid, no fade or More button. */
 export const BrandsSection = memo(function BrandsSection({
   prioritize = false,
 }: BrandsSectionProps) {

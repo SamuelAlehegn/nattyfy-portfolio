@@ -31,15 +31,21 @@ describe('WorksPage', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: 'Social Media Posts' }),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(8);
-    expect(screen.getByRole('link', { name: 'View project: Golden Hour' })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(11);
+    expect(
+      screen.getByRole('link', { name: 'View project: Sweden–Ethiopia: 80 Years' }),
+    ).toHaveAttribute('href', '/works/sweden-embassy');
+    expect(screen.getByRole('link', { name: 'View project: Habesha Equb' })).toHaveAttribute(
       'href',
-      '/works/golden-hour',
+      '/works/habesha-equb',
     );
-    expect(screen.getByRole('link', { name: 'View project: Project Name' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'View project: AndE Mamma' })).toHaveAttribute(
       'href',
-      '/works/project-name',
+      '/works/ande-momma',
     );
+    expect(
+      screen.getByRole('link', { name: 'View project: DTP Shipping Solutions' }),
+    ).toHaveAttribute('href', '/works/dtp-shipping-solutions');
     expect(document.title).toBe('My Works — Natnael Fikreyesus');
   });
 
@@ -52,13 +58,13 @@ describe('WorksPage', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Logos' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 2, name: 'Brands' })).not.toBeInTheDocument();
     expect(screen.getByRole('img', { name: /sweden/i })).toBeInTheDocument();
-    expect(screen.getAllByRole('img')).toHaveLength(18);
+    expect(screen.getAllByRole('img')).toHaveLength(27);
 
     fireEvent.click(screen.getByRole('tab', { name: 'Brands' }));
 
     expect(screen.getByRole('heading', { level: 2, name: 'Brands' })).toBeInTheDocument();
     expect(screen.queryByRole('img', { name: /sweden/i })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(8);
+    expect(screen.getAllByRole('link', { name: /^View project:/ })).toHaveLength(11);
   });
 
   it('moves the tab selection with the arrow keys', () => {
@@ -97,51 +103,54 @@ describe('WorksPage', () => {
     ).toBeInTheDocument();
     expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
 
-    expect(document.querySelectorAll('article')).toHaveLength(9);
-    expect(screen.getAllByRole('article')).toHaveLength(3);
+    expect(document.querySelectorAll('article')).toHaveLength(15);
+    expect(screen.getAllByRole('article')).toHaveLength(15);
 
-    expect(screen.getByRole('img', { name: /Ovid Real Estate post/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: /Ovid Real Estate post with high-rise buildings/i }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /Miawa Spring Water post/i })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /HayaSebat post/i })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /HayaSebat post reading/i })).toBeInTheDocument();
 
-    expect(screen.getAllByText('FOLLOW')).toHaveLength(9);
-    expect(screen.getAllByText('1992 likes')).toHaveLength(9);
-    expect(screen.getAllByText('#NICE #cats #fine #lovely #family')).toHaveLength(9);
+    expect(screen.getAllByText('FOLLOW')).toHaveLength(15);
+    expect(screen.getAllByText('1992 likes')).toHaveLength(15);
+    expect(screen.getAllByText('#NICE #cats #fine #lovely #family')).toHaveLength(15);
   });
 
   it('shows a fallback when social post artwork fails to load', () => {
     renderWorks('/works?view=social');
 
-    fireEvent.error(screen.getByRole('img', { name: /Ovid Real Estate post/i }));
+    fireEvent.error(
+      screen.getByRole('img', { name: /Ovid Real Estate post with high-rise buildings/i }),
+    );
 
     expect(screen.getByText('Post artwork unavailable')).toBeInTheDocument();
   });
 
-  it('prioritizes first-row artwork and hides repeated collage cards', () => {
+  it('prioritizes first-row artwork', () => {
     renderWorks('/works?view=social');
 
-    expect(document.querySelectorAll('article[aria-hidden="true"]')).toHaveLength(6);
+    expect(document.querySelectorAll('article[aria-hidden="true"]')).toHaveLength(0);
 
-    const firstRowImages = screen.getAllByRole('img');
-    expect(firstRowImages).toHaveLength(3);
+    const images = screen.getAllByRole('img');
+    expect(images).toHaveLength(15);
 
-    firstRowImages.forEach((image) => {
+    images.slice(0, 3).forEach((image) => {
       expect(image).toHaveAttribute('loading', 'eager');
       expect(image).toHaveAttribute('fetchpriority', 'high');
     });
 
-    expect(document.querySelectorAll('img[loading="lazy"]')).toHaveLength(6);
+    expect(document.querySelectorAll('img[loading="lazy"]')).toHaveLength(12);
   });
 
   it('navigates from a brand card to its project page', () => {
     renderWorks();
 
-    fireEvent.click(screen.getByRole('link', { name: 'View project: Golden Hour' }));
+    fireEvent.click(screen.getByRole('link', { name: 'View project: AndE Mamma' }));
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Golden Hour' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Next project: Project Name' })).toHaveAttribute(
-      'href',
-      '/works/project-name',
-    );
+    expect(screen.getByRole('heading', { level: 1, name: 'AndE Mamma' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Next project: Esdros Education & Trading' }),
+    ).toHaveAttribute('href', '/works/esdros-schools');
   });
 });

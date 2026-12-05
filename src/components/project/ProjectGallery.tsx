@@ -138,11 +138,28 @@ const GalleryFrame = memo(function GalleryFrame({
             <span aria-hidden="true" className="skeleton-shimmer absolute inset-0" />
           ) : null}
 
+          {loaded ? (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden"
+            >
+              <img
+                src={image.src}
+                srcSet={image.srcSet}
+                sizes="(min-width: 1858px) 1536px, (min-width: 768px) 84vw, calc(100vw - 3rem)"
+                alt=""
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                className="h-full w-full scale-125 object-cover blur-2xl"
+              />
+            </span>
+          ) : null}
+
           <img
             ref={imageRef}
             src={image.src}
             srcSet={image.srcSet}
-            sizes="(min-width: 1616px) 1536px, (min-width: 768px) calc(100vw - 2.5rem), calc(100vw - 3rem)"
+            sizes="(min-width: 1858px) 1536px, (min-width: 768px) 84vw, calc(100vw - 3rem)"
             width={image.width}
             height={image.height}
             alt={`${title} brand mockup ${index + 1}`}
@@ -152,7 +169,7 @@ const GalleryFrame = memo(function GalleryFrame({
             onLoad={onLoad}
             onError={onError}
             className={cn(
-              'h-full w-full object-cover transition-[opacity,transform] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.01]',
+              'relative z-10 h-full w-full object-contain transition-opacity duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]',
               loaded ? 'opacity-100' : 'opacity-0',
             )}
           />

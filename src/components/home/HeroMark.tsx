@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { useTheme } from '@/theme/useTheme';
@@ -30,10 +30,31 @@ export function HeroMark() {
   const { resolvedTheme } = useTheme();
   const reduceMotion = useReducedMotion() ?? false;
   const showAnimation = !reduceMotion && canPlayAnimation();
+  const [animationReady, setAnimationReady] = useState(false);
+
+  useEffect(() => {
+    if (!showAnimation) return;
+
+    let timeout = 0;
+    const idleWindow = window as typeof window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+
+    if (idleWindow.requestIdleCallback) {
+      const idleHandle = idleWindow.requestIdleCallback(() => setAnimationReady(true), {
+        timeout: 1500,
+      });
+      return () => idleWindow.cancelIdleCallback?.(idleHandle);
+    }
+
+    timeout = window.setTimeout(() => setAnimationReady(true), 600);
+    return () => window.clearTimeout(timeout);
+  }, [showAnimation]);
 
   return (
     <div className="relative aspect-square w-[clamp(16rem,24vw,30rem)]">
-      {showAnimation ? (
+      {showAnimation && animationReady ? (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 scale-[2]">
           <Suspense fallback={null}>
             <HeroLogoAnimation key={resolvedTheme} theme={resolvedTheme} />

@@ -10,6 +10,10 @@ export interface Project {
   title: string;
   href: string;
   image: ImageAsset;
+  /** Short label for the project's scope or discipline. */
+  category?: string;
+  /** Company or person credited as "Project by". */
+  credit?: string;
   /** Case-study paragraphs. Optional so a project can ship before its copy is ready. */
   description?: string[];
   /** Case-study gallery images. Optional so a project can ship before its imagery is ready. */
